@@ -23,4 +23,4 @@ Then, to the offer to write the decision record: "Yes, write it".
 - *Choice:* Confirm with text replies ("yes 1", "no 2"), because groups don't support interactive messages and Meta's docs don't cover reactions.
 - *Choice:* Use Meta's Cloud API directly rather than a reseller, so one less company reads owners' messages.
 
-**Pull request:** [#PR](https://github.com/heynewton/newton/pulls)
+**Pull request:** [#176](https://github.com/heynewton/newton/pull/176)
