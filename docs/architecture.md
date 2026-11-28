@@ -37,6 +37,7 @@ flowchart LR
   subgraph In["Ways data gets in"]
     Email["Forwarded email<br/>(per-boat address)"]
     Upload["Upload / photo"]
+    WhatsApp["Owners' WhatsApp chat<br/>(export, then group)"]
     Drive["Selected Google Drive folder<br/>(one-time import)"]
   end
 
@@ -62,6 +63,7 @@ flowchart LR
 
   Email --> Web
   Upload --> Web
+  WhatsApp --> Web
   Drive --> Web
   Web --> Supa
   Web --> Agent
@@ -278,6 +280,7 @@ co-owners see who owes whom; questions about the manuals are answered with sourc
 | File storage | Supabase Storage: a private `documents` bucket, one folder per boat (`<boat_id>/…`), protected by storage RLS policies with the same roles as the `documents` table. Files are never overwritten; a correction is a new file. | #8 |
 | Email-in | Resend ([decision](decisions/0003-email-provider.md)) receives every address on `boats.heynewton.app` (dev: `boats.dev.heynewton.app`, in a separate Resend team, #109) and posts each message to a webhook in the web app (`/api/email-in`, since #10). Each boat's address is `<boat name>-<6 random characters>@boats.heynewton.app`. The webhook checks the signature, fetches the original message and attachments from Resend's API, stores them as documents of that boat and returns. Mail from senders who are not members is held, not filed: only who sent it and the subject are kept. Senders are matched against each person's verified sender addresses, not their login, since an Apple login can be a relay address. | #10, #27, #109 |
 | Filing | Claude classifies each document and proposes records with values as printed. `calc` parses and validates dates and amounts before anything is saved. Low-confidence or invalid results are flagged for review. Done in #11; a screen to review flagged filings is next. | #11 |
+| WhatsApp-in | What owners agree on in their WhatsApp chat becomes planned maintenance and budget lines, and Newton files the photos and PDFs they share ([decision 0007](decisions/0007-whatsapp.md)). It starts with a chat export emailed to the boat's address, then a group Newton creates through Meta's Groups API once it has an Official Business Account, with 1:1 chats as the fallback. One pipeline serves both routes: messages from linked members only, Claude proposes, `calc` parses every value, an owner or co-owner confirms a numbered recap by replying, and each saved record keeps the message IDs it came from. Raw text is deleted after 30 days. Needs planned maintenance and budget lines in the schema first. | #175 |
 | Background work | Scheduled jobs: Vercel Cron calls a route in the web app ([decision](decisions/0005-scheduled-jobs.md)). Work that follows an email runs in `after()` once the webhook has answered, with a daily sweep for what's left; unsorted documents are the queue ([decision](decisions/0006-filing-runs.md)). A real queue (Supabase Queues) when volumes need it. | #11, #12, #13 |
 | Calculations | `packages/calc`: cost split, due dates. | #6, #7 |
 | Reminders | A daily scheduled job finds what is due (via `calc`) and sends one digest per person. Each sent item is recorded so it is not sent twice. Sent through Resend from `heynewton.app` (dev: `dev.heynewton.app`, `REMINDERS_FROM`), like sign-in mail ([decision](decisions/0003-email-provider.md)). | #12 |
@@ -427,7 +430,8 @@ who aren't us.
 Each becomes a record in `docs/decisions/` when the issue that needs it starts. Decided so far:
 [0001 Auth](decisions/0001-auth.md), [0002 Screen sizes](decisions/0002-screen-sizes.md),
 [0003 Email provider](decisions/0003-email-provider.md), [0004 Embeddings](decisions/0004-embeddings.md),
-[0005 Scheduled jobs](decisions/0005-scheduled-jobs.md), [0006 Filing runs](decisions/0006-filing-runs.md).
+[0005 Scheduled jobs](decisions/0005-scheduled-jobs.md), [0006 Filing runs](decisions/0006-filing-runs.md),
+[0007 WhatsApp](decisions/0007-whatsapp.md).
 
 | Decision | Needed by | Notes |
 | --- | --- | --- |
