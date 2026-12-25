@@ -127,6 +127,22 @@ update the dev site (the `dev` environment, under **Deployments** on the repo pa
   `X-Robots-Tag: noindex` (`NOINDEX=1` in the deploy workflow), so search engines only list
   heynewton.app.
 
+## Dependency updates
+
+[Dependabot](../.github/dependabot.yml) opens the PRs; a maintainer merges them. Nothing merges by
+itself.
+
+- **npm**: weekly. Minor and patch updates come as one PR, each major version as its own. A release
+  is proposed only once it is a week old.
+- **Security fixes**: as soon as an advisory has a fix, grouped in one PR. Merge these first.
+- **GitHub Actions**: monthly, one PR. Workflows pin each action to a full commit SHA with its
+  version in a comment, because a tag can be moved to other code and these jobs hold deploy keys.
+  Pin a new action the same way; Dependabot keeps it current.
+- CI's `dependency-review` job fails a PR that brings in a dependency version with a known high or
+  critical vulnerability.
+- Merge only when CI is green. These PRs get no preview, so for a major update of something the web
+  app uses, push a commit to the branch to get one (see [Previews](#previews)).
+
 ## Dev database
 
 - The hosted Supabase project `newton-dev`, in the project's Supabase organisation, is the dev
@@ -138,7 +154,7 @@ update the dev site (the `dev` environment, under **Deployments** on the repo pa
   and shows on the commit. Re-run it from the Actions tab (**Run workflow**).
 - PRs that touch `supabase/` or `fixtures/sample-boat/` get a **Dry run against dev** check: it
   lists the migrations that would apply and, when there are none, loads the seed and rolls it back.
-  It changes nothing in dev. PRs from forks skip it, since they get no secrets.
+  It changes nothing in dev. PRs from forks and Dependabot skip it, since they get no secrets.
 - The local stack (`npm run db:start`) exposes new tables to `anon`, `authenticated` and
   `service_role` automatically; the hosted projects don't. A migration that forgets its `grant`
   passes the local tests and then fails on dev, so every migration revokes and grants explicitly.
