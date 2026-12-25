@@ -1,0 +1,36 @@
+# Dependency updates: weekly for npm, monthly for the actions the workflows use. How we handle the
+# PRs is in docs/process.md (Dependency updates).
+version: 2
+updates:
+  # The root covers every workspace: they share one package-lock.json.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # Wait a week before proposing a new release, so a compromised one is likely to be caught first.
+    # Security fixes don't wait.
+    cooldown:
+      default-days: 7
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+      # Major versions come as one PR each.
+      minor-and-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+    ignore:
+      # Follows the Node version in .nvmrc and package.json's engines.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
+  # Keeps the commit SHAs that the workflows pin, and their version comments, current.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
