@@ -64,6 +64,7 @@ The workspace, checks and CI, preview deployments and the domain.
 - [#125](https://github.com/heynewton/newton/pull/125) · 2026-10-20 · One Node version everywhere, Node 24, and npm install refuses any other · closes [#118](https://github.com/heynewton/newton/issues/118)
 - [#167](https://github.com/heynewton/newton/pull/167) · 2026-10-21 · Production releases only when a maintainer publishes a GitHub Release, with notes drafted from the history files · closes [#163](https://github.com/heynewton/newton/issues/163), [#164](https://github.com/heynewton/newton/issues/164)
 - [#168](https://github.com/heynewton/newton/pull/168) · 2026-10-22 · Show the running release or commit in the site footer · closes [#165](https://github.com/heynewton/newton/issues/165)
+- [#180](https://github.com/heynewton/newton/pull/180) · 2026-12-25 · Dependabot PRs skip the preview deploy instead of failing it
 
 ### Brand and website
 
