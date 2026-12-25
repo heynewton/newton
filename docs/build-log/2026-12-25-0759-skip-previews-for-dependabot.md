@@ -21,3 +21,4 @@ Fix Dependabot deploys
 - The condition looks at who started the run, not who opened the PR, because that is what decides access to secrets. A maintainer who pushes to a Dependabot branch still gets a preview.
 - Adding the Vercel token to Dependabot's own secrets would also have worked, but it would let a just-published dependency run its code next to the token that also deploys production.
 
+**Pull request:** [#180](https://github.com/heynewton/newton/pull/180)
