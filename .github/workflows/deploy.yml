@@ -36,8 +36,11 @@ env:
 
 jobs:
   deploy:
-    # Forks can't read repo secrets, so their PRs get no preview.
-    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    # Forks and Dependabot can't read repo secrets, so their PRs get no preview. GitHub decides by who
+    # pushed, so a Dependabot PR gets a preview once a maintainer pushes a commit to its branch.
+    if: >-
+      github.event_name == 'push' ||
+      (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')
     runs-on: ubuntu-latest
     environment:
       name: ${{ github.event_name == 'push' && 'dev' || 'preview' }}

@@ -111,7 +111,8 @@ update the dev site (the `dev` environment, under **Deployments** on the repo pa
   origin, and `newton-dev`'s Auth URL configuration allows the dev site and every preview URL
   (`https://heynewton-*-hey-newton.vercel.app/**`). A URL that isn't allowed falls back to the dev
   site, where the link shows as expired. If a new kind of preview URL appears, add it there.
-- PRs from forks get no preview, because forks can't read repo secrets.
+- PRs from forks and from Dependabot get no preview, because they can't read repo secrets. Their
+  Deploy check shows as skipped. To preview a Dependabot update, push a commit to its branch.
 - Only changes that can alter the site deploy: `apps/web/`, `packages/`, the root `package.json`,
   `package-lock.json`, `.nvmrc` and the workflow itself. A PR that only touches docs, `supabase/`
   or other workflows gets no preview and no Deploy check, and merging it leaves the dev site as is.
