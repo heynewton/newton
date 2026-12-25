@@ -19,3 +19,5 @@ suggest improve automatic security checks and pr with tools like dependabot
 
 - Monthly action updates will edit `dev-database.yml`, which triggers its dry run against dev. Dependabot gets no secrets, so the run would have failed as Deploy did in #180. It now skips those runs the same way.
 - Auto-merge was left out: CI isn't a required check on `main`, so nothing would hold back a broken update.
+
+**Pull request:** [#182](https://github.com/heynewton/newton/pull/182)
